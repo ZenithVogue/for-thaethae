@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy 20th Birthday, My Princess ✨🎂</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Canvas Confetti for Celebrations -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    
+
     <!-- Google Fonts: Padauk & Noto Sans Myanmar + Playfair Display for English accents -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,18 +177,12 @@
             animation: pulseGlow 2.2s infinite;
         }
 
-        /* Envelope Flap Animation */
-        .envelope-wrapper {
-            perspective: 1000px;
-        }
-
         .letter-paper {
             background-image: radial-gradient(#fbcfe8 0.8px, transparent 0.8px);
             background-size: 18px 18px;
             background-color: #fffdfd;
         }
 
-        /* Polaroid Card Hover */
         .polaroid-card {
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
         }
@@ -199,7 +193,6 @@
             z-index: 10;
         }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -217,7 +210,7 @@
     <!-- Floating Background Elements Container -->
     <div id="floating-bg" aria-hidden="true"></div>
 
-    <!-- Top Floating Utility Bar (Music Toggle & Discreet Customize Button) -->
+    <!-- Top Floating Utility Bar -->
     <div class="fixed top-3 right-3 sm:top-5 sm:right-5 z-40 flex items-center gap-2">
         <button id="musicToggleBtn" onclick="toggleMusic()" title="တေးဂီတ အဖွင့်/အပိတ်"
             class="glass-card px-3 py-2 rounded-full text-pink-600 hover:bg-pink-50 transition flex items-center gap-1.5 text-xs sm:text-sm font-medium shadow-sm">
@@ -231,7 +224,7 @@
         </button>
     </div>
 
-    <!-- Stage Indicator Dots (Visible after unlocking) -->
+    <!-- Stage Indicator Dots -->
     <div id="stageProgress" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-30 glass-card px-4 py-1.5 rounded-full flex items-center gap-2.5">
         <button onclick="goToStage(2)" class="stage-dot w-2.5 h-2.5 rounded-full bg-pink-500 transition-all" data-stage="2" title="မွေးနေ့ကိတ်"></button>
         <div class="w-4 h-0.5 bg-pink-200"></div>
@@ -240,12 +233,9 @@
         <button onclick="goToStage(4)" class="stage-dot w-2.5 h-2.5 rounded-full bg-pink-200 transition-all" data-stage="4" title="အမှတ်တရဓာတ်ပုံများ"></button>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- STAGE 1: BIRTHDAY DATE LOCK SCREEN (မွေးနေ့လျှို့ဝှက်ကုဒ်) -->
-    <!-- ========================================================= -->
+    <!-- STAGE 1: BIRTHDAY DATE LOCK SCREEN -->
     <main id="stage-1" class="stage-section active flex-col items-center justify-center w-full max-w-md z-10 my-auto">
         <div id="lockCard" class="glass-card w-full rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
-            <!-- Decorative Ribbon Corner -->
             <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-tr from-pink-200 to-rose-100 text-3xl shadow-inner mb-4 border border-white">
                 👑
             </div>
@@ -257,79 +247,56 @@
                 မွေးနေ့လျှို့ဝှက်ကုဒ် 🔐
             </h1>
             <p class="text-sm sm:text-base text-rose-700/90 mb-6 leading-relaxed">
-                <span id="displayNicknameLock" class="font-bold text-pink-600">မင်းသမီးလေး</span>ရဲ့ မွေးနေ့ရက်စွဲလေး မှန်အောင်ရိုက်ထည့်ပေးပါဦး ✨
+                <span id="displayNicknameLock" class="font-bold text-pink-600">သဲသဲ</span>ရဲ့ မွေးနေ့ရက်စွဲလေး မှန်အောင်ရိုက်ထည့်ပေးပါဦး ✨
             </p>
 
-            <!-- Date Selector Inputs -->
             <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-5">
-                <!-- Day -->
                 <div class="flex flex-col items-center">
                     <label for="inputDay" class="text-xs font-semibold text-pink-600 mb-1">ရက် (Day)</label>
-                    <select id="inputDay" class="w-full text-center py-3 px-2 rounded-2xl bg-white/90 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-lg font-bold text-rose-800 shadow-sm cursor-pointer">
-                        <!-- Populated via JS -->
-                    </select>
+                    <select id="inputDay" class="w-full text-center py-3 px-2 rounded-2xl bg-white/90 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-lg font-bold text-rose-800 shadow-sm cursor-pointer"></select>
                 </div>
-
-                <!-- Month -->
                 <div class="flex flex-col items-center">
                     <label for="inputMonth" class="text-xs font-semibold text-pink-600 mb-1">လ (Month)</label>
-                    <select id="inputMonth" class="w-full text-center py-3 px-2 rounded-2xl bg-white/90 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-lg font-bold text-rose-800 shadow-sm cursor-pointer">
-                        <!-- Populated via JS -->
-                    </select>
+                    <select id="inputMonth" class="w-full text-center py-3 px-2 rounded-2xl bg-white/90 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-lg font-bold text-rose-800 shadow-sm cursor-pointer"></select>
                 </div>
-
-                <!-- Year -->
                 <div class="flex flex-col items-center">
                     <label for="inputYear" class="text-xs font-semibold text-pink-600 mb-1">ခုနှစ် (Year)</label>
-                    <select id="inputYear" class="w-full text-center py-3 px-2 rounded-2xl bg-white/90 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-lg font-bold text-rose-800 shadow-sm cursor-pointer">
-                        <!-- Populated via JS -->
-                    </select>
+                    <select id="inputYear" class="w-full text-center py-3 px-2 rounded-2xl bg-white/90 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-lg font-bold text-rose-800 shadow-sm cursor-pointer"></select>
                 </div>
             </div>
 
-            <!-- Feedback Message -->
             <p id="lockFeedback" class="min-h-[24px] text-xs sm:text-sm font-medium text-rose-500 mb-4 transition-all"></p>
 
-            <!-- Unlock Button -->
             <button onclick="checkBirthdayPasscode()"
                 class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-base sm:text-lg shadow-lg shadow-pink-300/50 active:scale-95 transition-all flex items-center justify-center gap-2">
                 <span>တံခါးဖွင့်မယ်</span>
                 <span>💖</span>
             </button>
 
-            <!-- Subtle Hint Toggle -->
             <div class="mt-4">
                 <button onclick="toggleHint()" class="text-xs text-pink-500/80 hover:text-pink-600 underline decoration-dotted">
                     အရိပ်အမြွက်ကြည့်ရန် (Hint) 💡
                 </button>
-                <p id="hintText" class="hidden mt-1.5 text-xs text-rose-600 bg-pink-50/90 py-1.5 px-3 rounded-xl border border-pink-100">
-                    <!-- Dynamic Hint -->
-                </p>
+                <p id="hintText" class="hidden mt-1.5 text-xs text-rose-600 bg-pink-50/90 py-1.5 px-3 rounded-xl border border-pink-100"></p>
             </div>
         </div>
     </main>
 
-    <!-- ========================================================= -->
-    <!-- STAGE 2: INTERACTIVE 20TH BIRTHDAY CAKE (ဖယောင်းတိုင်မီးမှုတ်မယ်) -->
-    <!-- ========================================================= -->
+    <!-- STAGE 2: INTERACTIVE 20TH BIRTHDAY CAKE -->
     <section id="stage-2" class="stage-section flex-col items-center justify-center w-full max-w-lg z-10 my-auto pt-10">
         <div class="glass-card w-full rounded-3xl p-6 sm:p-8 text-center relative">
             <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-semibold mb-2">
                 Happy 20th Birthday! 🎉
             </span>
             <h2 id="cakeHeading" class="text-2xl sm:text-3xl font-bold text-rose-900 mb-2">
-                ပျော်ရွှင်စရာ အသက် ၂၀ ပြည့် မွေးနေ့ပါ ချစ်သူလေး 🎂
+                ပျော်ရွှင်စရာ အသက် ၂၀ ပြည့် မွေးနေ့ပါ သဲသဲ 🎂
             </h2>
             <p id="cakeInstruction" class="text-sm sm:text-base text-rose-700 mb-6 leading-relaxed">
                 မျက်လုံးလေးမှိတ်ပြီး ဆုတောင်းလိုက်ပါ... ပြီးရင် ဖယောင်းတိုင်မီးလေးကို မှုတ်လိုက်ပါနော် 🕯️✨
             </p>
 
-            <!-- CSS Illustrated 2-Tier Pastel Birthday Cake with "2" & "0" Candles -->
             <div class="relative flex flex-col items-center justify-end h-64 sm:h-72 my-2 select-none">
-                
-                <!-- Candles Row ("2" and "0") -->
                 <div class="flex items-end justify-center gap-6 z-20 mb-[-4px]">
-                    <!-- Number 2 Candle -->
                     <div class="relative flex flex-col items-center">
                         <div id="flame-1" onclick="blowOutCandles()" class="candle-flame" title="မီးမှုတ်ရန် နှိပ်ပါ"></div>
                         <div id="smoke-1" class="smoke-wisp"></div>
@@ -339,7 +306,6 @@
                         </div>
                     </div>
 
-                    <!-- Number 0 Candle -->
                     <div class="relative flex flex-col items-center">
                         <div id="flame-2" onclick="blowOutCandles()" class="candle-flame" title="မီးမှုတ်ရန် နှိပ်ပါ"></div>
                         <div id="smoke-2" class="smoke-wisp"></div>
@@ -350,9 +316,7 @@
                     </div>
                 </div>
 
-                <!-- Top Cake Tier -->
                 <div class="relative w-40 sm:w-44 h-16 bg-gradient-to-r from-pink-200 via-rose-100 to-pink-200 rounded-t-2xl border-x-2 border-t-2 border-white shadow-sm z-10 flex flex-col justify-between overflow-hidden">
-                    <!-- Cream Drip Top -->
                     <div class="w-full h-4 bg-white/95 rounded-b-xl flex justify-around items-end px-1">
                         <span class="w-3 h-3 bg-white rounded-full translate-y-1"></span>
                         <span class="w-4 h-4 bg-white rounded-full translate-y-1.5"></span>
@@ -360,7 +324,6 @@
                         <span class="w-4 h-4 bg-white rounded-full translate-y-1.5"></span>
                         <span class="w-3 h-3 bg-white rounded-full translate-y-1"></span>
                     </div>
-                    <!-- Cute Strawberry & Pearl Decorations -->
                     <div class="flex justify-center items-center gap-3 pb-2 text-xs">
                         <span>🍓</span>
                         <span class="w-2 h-2 rounded-full bg-amber-300"></span>
@@ -370,9 +333,7 @@
                     </div>
                 </div>
 
-                <!-- Bottom Cake Tier -->
                 <div class="relative w-56 sm:w-64 h-20 bg-gradient-to-r from-rose-300 via-pink-300 to-rose-300 rounded-t-2xl border-x-2 border-t-2 border-white shadow-md z-10 flex flex-col justify-between overflow-hidden">
-                    <!-- Cream Drip -->
                     <div class="w-full h-5 bg-pink-50/95 rounded-b-xl flex justify-around items-end px-2">
                         <span class="w-4 h-3 bg-pink-50 rounded-full translate-y-1"></span>
                         <span class="w-5 h-4 bg-pink-50 rounded-full translate-y-1.5"></span>
@@ -381,7 +342,6 @@
                         <span class="w-4 h-3 bg-pink-50 rounded-full translate-y-1"></span>
                         <span class="w-4 h-3 bg-pink-50 rounded-full translate-y-1"></span>
                     </div>
-                    <!-- Gold Ribbon & Hearts -->
                     <div class="w-full py-1.5 bg-white/40 flex justify-center items-center gap-3 text-sm">
                         <span>💖</span>
                         <span class="font-serif-accent italic font-bold text-rose-800 tracking-wide text-xs sm:text-sm">Sweet Twenty</span>
@@ -389,12 +349,10 @@
                     </div>
                 </div>
 
-                <!-- Cake Stand Plate -->
                 <div class="w-68 sm:w-76 h-3.5 bg-gradient-to-r from-amber-100 via-white to-amber-100 rounded-full shadow-md border border-pink-100 z-10"></div>
                 <div class="w-24 h-5 bg-gradient-to-b from-pink-100 to-rose-200 rounded-b-xl shadow-inner"></div>
             </div>
 
-            <!-- Action Controls Before Blowing Out -->
             <div id="blowControls" class="mt-6 flex flex-col items-center gap-3">
                 <button onclick="blowOutCandles()"
                     class="btn-glow w-full sm:w-auto py-3.5 px-8 rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-amber-400 text-white font-bold text-base sm:text-lg shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
@@ -402,7 +360,6 @@
                     <span>ဖယောင်းတိုင်မီးမှုတ်မယ်</span>
                 </button>
 
-                <!-- Optional Real Microphone Blow Detector -->
                 <button id="micBlowBtn" onclick="enableMicBlow()"
                     class="text-xs sm:text-sm text-rose-600 hover:text-rose-800 bg-white/80 hover:bg-white px-4 py-2 rounded-full border border-pink-200 transition flex items-center gap-1.5">
                     <span>🎙️</span>
@@ -410,8 +367,7 @@
                 </button>
             </div>
 
-            <!-- Next Step Button (Appears After Candles Are Blown Out) -->
-            <div id="afterBlowActions" class="hidden mt-6 flex-col items-center animate-fade-in">
+            <div id="afterBlowActions" class="hidden mt-6 flex-col items-center">
                 <p class="text-pink-600 font-semibold text-sm sm:text-base mb-3">
                     🎉 ဆုတောင်းလေးတွေ အားလုံးပြည့်ဝပါစေနော်! ✨
                 </p>
@@ -424,12 +380,9 @@
         </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- STAGE 3: HEARTFELT 20TH BIRTHDAY LETTER (မွေးနေ့ဆုတောင်းလွှာ) -->
-    <!-- ========================================================= -->
+    <!-- STAGE 3: HEARTFELT 20TH BIRTHDAY LETTER -->
     <section id="stage-3" class="stage-section flex-col items-center justify-center w-full max-w-xl z-10 my-auto pt-12">
         <div class="glass-card w-full rounded-3xl p-5 sm:p-8 relative">
-            <!-- Envelope / Letter Header -->
             <div class="flex flex-col items-center text-center mb-5">
                 <div class="w-14 h-14 rounded-full bg-rose-100 flex items-center justify-center text-2xl shadow-sm mb-2 border border-white">
                     💌
@@ -440,7 +393,6 @@
                 </h2>
             </div>
 
-            <!-- Interactive Envelope Cover (Click to Open Letter) -->
             <div id="envelopeClosed" onclick="openLoveLetter()"
                 class="cursor-pointer bg-gradient-to-br from-pink-200 via-rose-200 to-pink-300 rounded-2xl p-8 text-center border-2 border-white shadow-md hover:scale-[1.01] transition-transform">
                 <div class="text-5xl mb-3 animate-bounce">✉️</div>
@@ -450,26 +402,22 @@
                 <p class="text-xs text-rose-700/80">(Tap to open your birthday letter)</p>
             </div>
 
-            <!-- Opened Letter Paper -->
             <div id="letterOpened" class="hidden letter-paper rounded-2xl p-5 sm:p-7 border border-pink-200 shadow-inner text-left relative">
                 <div class="flex justify-between items-center border-b border-pink-100 pb-3 mb-4">
                     <span class="text-sm sm:text-base font-bold text-rose-800">
-                        ချစ်ရတဲ့ <span id="letterNickname" class="text-pink-600">မင်းသမီးလေး</span> သို့... 💕
+                        ချစ်ရတဲ့ <span id="letterNickname" class="text-pink-600">သဲသဲ</span> သို့... 💕
                     </span>
                     <span class="text-xs text-pink-400 font-serif-accent">20th Birthday</span>
                 </div>
 
-                <div id="letterBody" class="text-sm sm:text-base text-rose-950/90 leading-loose whitespace-pre-line font-normal">
-                    <!-- Dynamic Romantic Message -->
-                </div>
+                <div id="letterBody" class="text-sm sm:text-base text-rose-950/90 leading-loose whitespace-pre-line font-normal"></div>
 
                 <div class="mt-6 pt-3 border-t border-pink-100 flex justify-between items-center">
                     <span class="text-xs text-pink-400">Forever & Always ✨</span>
-                    <span id="letterSender" class="text-sm font-bold text-rose-700">မင်းကိုအရမ်းချစ်တဲ့ ကိုကို ❤️</span>
+                    <span id="letterSender" class="text-sm font-bold text-rose-700">ကိုကို ❤️</span>
                 </div>
             </div>
 
-            <!-- Button to Stage 4 (Photo Memories) -->
             <div id="letterNextBtnWrapper" class="hidden mt-6 flex-col items-center">
                 <button onclick="goToStage(4)"
                     class="btn-glow w-full sm:w-auto py-3.5 px-7 rounded-full bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-sm sm:text-base shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
@@ -480,28 +428,22 @@
         </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- STAGE 4: PHOTO MEMORIES & WISHES GALLERY (အမှတ်တရပုံရိပ်များ) -->
-    <!-- ========================================================= -->
+    <!-- STAGE 4: PHOTO MEMORIES & WISHES GALLERY -->
     <section id="stage-4" class="stage-section flex-col items-center w-full max-w-4xl z-10 pt-14 pb-10">
         <div class="text-center mb-6 px-2">
             <span class="inline-block px-3.5 py-1 rounded-full bg-white/80 text-pink-600 text-xs font-semibold shadow-sm mb-2">
                 Our Sweet Memories 🌸
             </span>
             <h2 class="text-2xl sm:text-3xl font-bold text-rose-900">
-                <span id="galleryNickname" class="text-pink-600">မင်းသမီးလေး</span>ရဲ့ အလှဆုံး ပုံရိပ်လေးများ 💖
+                <span id="galleryNickname" class="text-pink-600">သဲသဲ</span>ရဲ့ အလှဆုံး ပုံရိပ်လေးများ 💖
             </h2>
             <p class="text-xs sm:text-sm text-rose-700/90 mt-1">
                 အသက် ၂၀ ကနေစပြီး နောင်နှစ်ပေါင်းများစွာတိုင် အတူတူ ပျော်ရွှင်စရာ အမှတ်တရတွေ ဖန်တီးသွားကြမယ်နော်
             </p>
         </div>
 
-        <!-- Polaroid Photo Grid -->
-        <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 w-full px-2">
-            <!-- Rendered dynamically via JS -->
-        </div>
+        <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 w-full px-2"></div>
 
-        <!-- Final Celebration Footer Card -->
         <div class="glass-card rounded-3xl p-6 text-center mt-8 max-w-lg w-full">
             <p class="text-base sm:text-lg font-bold text-rose-800 mb-2">
                 Happy 20th Birthday Once Again! 🎂🥂
@@ -522,9 +464,7 @@
         </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- CUSTOMIZE MODAL (ပြင်ဆင်ရန် - For Boyfriend to Edit Details) -->
-    <!-- ========================================================= -->
+    <!-- CUSTOMIZE MODAL -->
     <div id="customizeModal" class="hidden fixed inset-0 z-50 bg-rose-950/40 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl border border-pink-100 relative">
             <div class="flex justify-between items-center border-b border-pink-100 pb-3 mb-4">
@@ -538,7 +478,6 @@
             </div>
 
             <div class="space-y-5 text-left">
-                <!-- 1. Passcode Birthday Date -->
                 <div class="bg-pink-50/60 p-4 rounded-2xl border border-pink-100">
                     <label class="block text-sm font-bold text-rose-800 mb-2">၁။ ဝင်ရောက်ရမည့် မွေးနေ့ရက်စွဲ (Passcode Date)</label>
                     <div class="grid grid-cols-3 gap-2">
@@ -557,34 +496,39 @@
                     </div>
                 </div>
 
-                <!-- 2. Nickname & Sender Name -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-rose-800 mb-1">၂။ ကောင်မလေးကို ခေါ်တဲ့ နာမည် (Nickname)</label>
-                        <input type="text" id="cfgNickname" class="w-full p-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:border-pink-400" placeholder="ဥပမာ - မင်းသမီးလေး / အသည်းလေး">
+                        <input type="text" id="cfgNickname" class="w-full p-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:border-pink-400">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-rose-800 mb-1">၃။ ပေးပို့သူ နာမည် (Your Name)</label>
-                        <input type="text" id="cfgSender" class="w-full p-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:border-pink-400" placeholder="ဥပမာ - မင်းကိုအရမ်းချစ်တဲ့ ကိုကို ❤️">
+                        <input type="text" id="cfgSender" class="w-full p-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:border-pink-400">
                     </div>
                 </div>
 
-                <!-- 3. Birthday Letter Text -->
                 <div>
                     <label class="block text-xs font-bold text-rose-800 mb-1">၄။ မွေးနေ့ဆုတောင်းစာ (Birthday Letter)</label>
-                    <textarea id="cfgLetter" rows="5" class="w-full p-3 rounded-xl border border-pink-200 text-sm leading-relaxed focus:outline-none focus:border-pink-400"></textarea>
+                    <textarea id="cfgLetter" rows="6" class="w-full p-3 rounded-xl border border-pink-200 text-sm leading-relaxed focus:outline-none focus:border-pink-400"></textarea>
                 </div>
 
-                <!-- 4. Photo Memories Editor -->
                 <div>
-                    <label class="block text-sm font-bold text-rose-800 mb-2">၅။ အမှတ်တရ ဓာတ်ပုံများနှင့် စာသားများ (ဖုန်း/ကွန်ပျူတာမှ ပုံရွေးထည့်နိုင်သည်)</label>
-                    <div id="cfgPhotosList" class="space-y-3">
-                        <!-- Rendered via JS -->
-                    </div>
+                    <label class="block text-sm font-bold text-rose-800 mb-2">၅။ အမှတ်တရ ဓာတ်ပုံများနှင့် စာသားများ</label>
+                    <div id="cfgPhotosList" class="space-y-3"></div>
+                </div>
+
+                <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200">
+                    <p class="text-xs sm:text-sm font-bold text-amber-900 mb-1">🚀 Link တင်ဖို့ Complete HTML ဖိုင် ထုတ်ယူရန်</p>
+                    <p class="text-xs text-amber-800/90 mb-3 leading-relaxed">
+                        ပြင်ထားတဲ့ ဓာတ်ပုံတွေနဲ့ စာသားတွေအားလုံး HTML ဖိုင်တစ်ခုတည်းထဲ ပေါင်းထည့်ပေးပါမယ်။ ရလာတဲ့ ဖိုင်ကို Tiiny Host / Netlify / Vercel မှာ တင်လိုက်ရင် ဘယ်စက်နဲ့ဖွင့်ဖွင့် အကုန်ပါသွားပါမယ်။
+                    </p>
+                    <button type="button" onclick="exportBundledHTML()"
+                        class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white text-xs sm:text-sm font-bold shadow hover:opacity-95 transition">
+                        💾 ဓာတ်ပုံပါ ပေါင်းထည့်ပြီး HTML Download ချမယ်
+                    </button>
                 </div>
             </div>
 
-            <!-- Save & Reset Buttons -->
             <div class="mt-6 pt-4 border-t border-pink-100 flex flex-wrap justify-between items-center gap-3">
                 <button onclick="resetToDefaultConfig()" class="text-xs text-rose-500 hover:underline">
                     မူလအတိုင်း ပြန်ထားမည် (Reset)
@@ -601,55 +545,70 @@
         </div>
     </div>
 
-    <!-- Custom Toast Notification (No alert() used) -->
-    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-rose-900/90 text-white px-5 py-2.5 rounded-full text-xs sm:text-sm shadow-lg transition-all">
-    </div>
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-rose-900/90 text-white px-5 py-2.5 rounded-full text-xs sm:text-sm shadow-lg transition-all"></div>
+
+    <!-- EMBEDDED_CONFIG_START -->
+    <script id="embedded-config-data" type="application/json">
+    {
+      "day": "14",
+      "month": "12",
+      "year": "2006",
+      "nickname": "သဲသဲ",
+      "sender": "ကိုကို့ရဲ့ ချစ်ရတဲ့ အမျိုးသမီးလေးအတွက် အမြဲရှိနေမယ့် ကိုကို ❤️",
+      "letter": "ပျော်ရွှင်စရာ အသက် ၂၀ ပြည့် မွေးနေ့လေးပါ ကိုကို့ရဲ့ ချစ်ရတဲ့ အမျိုးသမီးလေး ရေ… 😍🎂🎉\n\nဒီနေ့မွေးနေ့လေးကစပြီး သဲသဲရဲ့ နေ့ရက်တိုင်းမှာ ပျော်ရွှင်မှုတွေနဲ့ပဲ ပြည့်နှက်နေပါစေနော်။ သဲသဲလိုချင်တဲ့ အိပ်မက်လေးတွေ၊ ရည်မှန်းချက်လေးတွေ တစ်ခုချင်းစီ အကောင်အထည်ဖော်နိုင်ပြီး လိုအင်ဆန္ဒတွေအားလုံးလည်း ပြည့်ဝပါစေ။ စိတ်ညစ်စရာတွေ၊ ဝမ်းနည်းစရာတွေထက် ပျော်ရွှင်စရာအချိန်လေးတွေ ပိုမိုပိုင်ဆိုင်နိုင်ပါစေလို့ ကိုကို ဆုတောင်းပေးပါတယ်။ ဘယ်လိုအခြေအနေမျိုးမှာပဲဖြစ်ဖြစ် ကိုယ့်ကိုယ်ကို ယုံကြည်မှုအပြည့်နဲ့ ရှေ့ဆက်နိုင်ပြီး ကိုယ်ချစ်ရတဲ့သူတွေနဲ့လည်း အမြဲတမ်း နွေးနွေးထွေးထွေး ပျော်ပျော်ရွှင်ရွှင် ဖြတ်သန်းနိုင်ပါစေနော်။ ❤️\n\nကိုကို့ဘေးနားမှာ အမြဲတမ်း ပြုံးပြုံးရွှင်ရွှင်လေးနဲ့ ရှိနေပေးလို့လည်း ကျေးဇူးအများကြီးတင်ပါတယ် သဲသဲရေ။ သဲသဲရဲ့ အပြုံးလေးကို ကိုကိုက အမြဲမြင်ချင်တဲ့သူမို့ သဲသဲဘဝမှာ ပျော်ရွှင်စရာနေ့ရက်လေးတွေ အများကြီးရှိနေပါစေ။ ဘယ်အချိန်မှာပဲဖြစ်ဖြစ် သဲသဲပင်ပန်းတဲ့အခါ အားပေးဖော်၊ ဝမ်းနည်းတဲ့အခါ နှစ်သိမ့်ဖော်အဖြစ် ကိုကိုက သဲသဲဘေးနားမှာ အမြဲရှိနေပေးသွားမှာပါ။\n\nဒီမွေးနေ့လေးကစပြီး ကောင်းမွန်တဲ့အရာတွေ၊ ကံကောင်းခြင်းတွေနဲ့ ပျော်ရွှင်ခြင်းတွေချည်းပဲ သဲသဲဆီကို ရောက်ရှိလာပါစေနော်။ နောက်လာမယ့် နေ့ရက်တွေမှာလည်း အခုထက်ပိုကောင်းတဲ့ အမှတ်တရလေးတွေကို လက်တွဲပြီး အတူတူဖန်တီးသွားကြမယ်နော်။ ကိုကိုတို့နှစ်ယောက် အခုထက်ပိုပြီး နားလည်ချစ်ခင်ကြရင်း အချိန်တွေအကြာကြီး အတူတူရှိသွားကြရအောင်နော်။\n\nနောက်တစ်ခုကတော့ ကိုကို့ကိုလည်း အရင်ကထက် ပိုပိုချစ်ပေးပါဦးနော်။ သဲသဲရဲ့ အပြုံးလေးတွေကိုလည်း ဘယ်တော့မှ မပျောက်ကွယ်စေနဲ့နော်။\n\nမွေးနေ့မှစပြီး ကံကောင်းခြင်း၊ အောင်မြင်ခြင်း၊ စိတ်ချမ်းသာခြင်းတွေနဲ့ ပြည့်စုံတဲ့ အသက် ၂၀ နှစ်လေး ဖြစ်ပါစေ။ ကိုကို့ရဲ့ ချစ်ရတဲ့ အမျိုးသမီးလေးကို အရမ်းချစ်တယ်နော်။ 😘❤️🎂💞",
+      "memories": [
+        {
+          "id": 1,
+          "image": "https://placehold.co/600x600/ffe4ec/db2777?text=Sweet+Memory+01+%F0%9F%8C%B8",
+          "caption": "အတူတူ လျှောက်လည်ခဲ့ကြတဲ့ ဒီလိုပျော်ရွှင်စရာ အချိန်လေးတွေကို ကိုကို အရမ်းသဘောကျတယ် သဲသဲရေ 🌸",
+          "date": "Sweet Memory 01"
+        },
+        {
+          "id": 2,
+          "image": "https://placehold.co/600x600/fdf2f8/be185d?text=Sweet+Memory+02+%F0%9F%92%95",
+          "caption": "ကိုကို့ရင်ခွင်ထဲမှာ ချွဲနေတဲ့ သဲသဲရဲ့ ပုံရိပ်လေးက အချစ်ရဆုံး အမှတ်တရပါပဲ 💕",
+          "date": "Sweet Memory 02"
+        },
+        {
+          "id": 3,
+          "image": "https://placehold.co/600x600/fff1f2/e11d48?text=Sweet+Memory+03+%E2%9C%A8",
+          "caption": "ဆီမီးလေးတွေ အတူတူ ထွန်းညှိပြီး ဆုတောင်းခဲ့ကြသလို နောင်နှစ်ပေါင်းများစွာတိုင် အတူရှိသွားကြမယ်နော် 🕯️✨",
+          "date": "Sweet Memory 03"
+        },
+        {
+          "id": 4,
+          "image": "https://placehold.co/600x600/fce7f3/9d174d?text=Sweet+Memory+04+%F0%9F%8E%82",
+          "caption": "ညဘက်လေညင်းခံရင်း အေးအေးချမ်းချမ်း အတူထိုင်ခဲ့ရတဲ့ ဒီလိုအချိန်လေးတွေကို ဘယ်တော့မှ မမေ့ပါဘူး 🌙💖",
+          "date": "Turning 20 🎉"
+        }
+      ]
+    }
+    </script>
+    <!-- EMBEDDED_CONFIG_END -->
 
     <script>
-        /* =========================================================================
-           1. DEFAULT CONFIGURATION & STATE MANAGEMENT
-           ========================================================================= */
         const STORAGE_KEY = 'gf_20th_birthday_config_v1';
 
-        const DEFAULT_CONFIG = {
-            day: '20',
-            month: '05',
-            year: '2006',
-            nickname: 'မင်းသမီးလေး',
-            sender: 'မင်းကိုအရမ်းချစ်တဲ့ ကိုကို ❤️',
-            letter: `ပျော်ရွှင်စရာ အသက် ၂၀ ပြည့် မွေးနေ့လေးပါ ချစ်သူလေးရေ... 🎂✨
-
-ဒီနေ့ကစပြီး ဆယ်ကျော်သက်အရွယ်လေးကို နှုတ်ဆက်ပြီး ပိုမိုလှပရင့်ကျက်တဲ့ အသက် ၂၀ အရွယ်လေးဆီ လှမ်းဝင်လာပြီနော်။ ကိုယ့်ဘဝထဲကို ဝင်ရောက်လာပေးခဲ့တဲ့ အချိန်ကစပြီး နေ့ရက်တိုင်းက အဓိပ္ပာယ်ရှိပြီး ပိုပျော်စရာကောင်းလာခဲ့ရပါတယ်။
-
-အသက် ၂၀ ပြည့် မွေးနေ့လေးကနေစပြီး နောင်နှစ်ပေါင်းများစွာတိုင်အောင် ကျန်းမာပျော်ရွှင်ပါစေ၊ အမြဲတမ်း ပြုံးပျော်နေရပါစေ။ မင်းဖြစ်ချင်တဲ့ အိပ်မက်လေးတွေ အားလုံးကိုလည်း ကိုယ်က အနားကနေ အမြဲတမ်း ပါရမီဖြည့်ပေးသွားမှာပါ။
-
-Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် 💖`,
-            memories: [
-                {
-                    id: 1,
-                    image: 'https://placehold.co/600x600/ffe4ec/db2777?text=Our+First+Sweet+Memory+%F0%9F%92%95',
-                    caption: 'အတူတူရှိခဲ့တဲ့ အချိန်တိုင်းက ကိုယ့်အတွက် အလှပဆုံး အမှတ်တရလေးတွေပါ 🌸',
-                    date: 'Sweet Chapter 01'
-                },
-                {
-                    id: 2,
-                    image: 'https://placehold.co/600x600/fdf2f8/be185d?text=Your+Prettiest+Smile+%E2%9C%A8',
-                    caption: 'မင်းလေး ပြုံးနေတဲ့ အပြုံးလေးက ကမ္ဘာပေါ်မှာ အလှဆုံးပါပဲ ✨',
-                    date: 'Sweet Chapter 02'
-                },
-                {
-                    id: 3,
-                    image: 'https://placehold.co/600x600/fff1f2/e11d48?text=Together+Forever+%F0%9F%8C%B8',
-                    caption: 'ဘယ်လိုအခက်အခဲတွေပဲရှိရှိ လက်တွဲမဖြုတ်ဘဲ အမြဲအတူရှိနေပေးမယ်နော် 💕',
-                    date: 'Sweet Chapter 03'
-                },
-                {
-                    id: 4,
-                    image: 'https://placehold.co/600x600/fce7f3/9d174d?text=Happy+20th+Birthday+%F0%9F%8E%82',
-                    caption: 'အသက် ၂၀ ပြည့် မွေးနေ့လေးမှာ အပျော်ရွှင်ဆုံး မိန်းကလေး ဖြစ်ပါစေ 👑🎂',
-                    date: 'Turning 20 🎉'
+        function getEmbeddedConfig() {
+            try {
+                const el = document.getElementById('embedded-config-data');
+                if (el && el.textContent.trim()) {
+                    return JSON.parse(el.textContent.trim());
                 }
-            ]
+            } catch (e) {
+                console.warn('Could not parse embedded config:', e);
+            }
+            return null;
+        }
+
+        const DEFAULT_CONFIG = getEmbeddedConfig() || {
+            day: '14',
+            month: '12',
+            year: '2006',
+            nickname: 'သဲသဲ',
+            sender: 'ကိုကို ❤️',
+            letter: 'Happy 20th Birthday!',
+            memories: []
         };
 
         let appConfig = loadConfig();
@@ -676,18 +635,13 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
             box.classList.remove('hidden');
             setTimeout(() => {
                 box.classList.add('hidden');
-            }, 2800);
+            }, 3000);
         }
 
-        /* =========================================================================
-           2. FLOATING HEARTS & PETALS BACKGROUND
-           ========================================================================= */
         function initFloatingBackground() {
             const container = document.getElementById('floating-bg');
             const icons = ['🌸', '💖', '✨', '🌷', '💕', '🦋'];
-            const count = 18;
-
-            for (let i = 0; i < count; i++) {
+            for (let i = 0; i < 18; i++) {
                 const el = document.createElement('div');
                 el.className = 'floating-item';
                 el.textContent = icons[i % icons.length];
@@ -699,9 +653,6 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
             }
         }
 
-        /* =========================================================================
-           3. POPULATE DATE SELECTORS & APPLY CONFIG TO UI
-           ========================================================================= */
         function populateDateDropdowns() {
             const daySelects = [document.getElementById('inputDay'), document.getElementById('cfgDay')];
             const monthSelects = [document.getElementById('inputMonth'), document.getElementById('cfgMonth')];
@@ -717,8 +668,7 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
                 sel.innerHTML = '';
                 for (let d = 1; d <= 31; d++) {
                     const val = String(d).padStart(2, '0');
-                    const opt = new Option(val, val);
-                    sel.add(opt);
+                    sel.add(new Option(val, val));
                 }
             });
 
@@ -726,8 +676,7 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
                 sel.innerHTML = '';
                 monthNames.forEach((label, idx) => {
                     const val = String(idx + 1).padStart(2, '0');
-                    const opt = new Option(label, val);
-                    sel.add(opt);
+                    sel.add(new Option(label, val));
                 });
             });
 
@@ -735,12 +684,10 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
                 sel.innerHTML = '';
                 for (let y = 2000; y <= 2012; y++) {
                     const val = String(y);
-                    const opt = new Option(val, val);
-                    sel.add(opt);
+                    sel.add(new Option(val, val));
                 }
             });
 
-            // Set initial default selection on lock screen to 01 / 01 / 2006 so she enters her real birthday
             document.getElementById('inputDay').value = '01';
             document.getElementById('inputMonth').value = '01';
             document.getElementById('inputYear').value = appConfig.year;
@@ -754,16 +701,11 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
             document.getElementById('letterSender').textContent = appConfig.sender;
             document.getElementById('galleryNickname').textContent = appConfig.nickname;
             document.getElementById('hintText').textContent = `အရိပ်အမြွက်: ${appConfig.day} / ${appConfig.month} / ${appConfig.year} လေးပါနော် 😉`;
-
             renderPhotoGallery();
         }
 
-        /* =========================================================================
-           4. STAGE 1: BIRTHDAY PASSCODE VERIFICATION
-           ========================================================================= */
         function toggleHint() {
-            const hint = document.getElementById('hintText');
-            hint.classList.toggle('hidden');
+            document.getElementById('hintText').classList.toggle('hidden');
         }
 
         function checkBirthdayPasscode() {
@@ -776,10 +718,8 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
             if (day === appConfig.day && month === appConfig.month && year === appConfig.year) {
                 feedback.className = 'min-h-[24px] text-xs sm:text-sm font-bold text-emerald-600 mb-4';
                 feedback.textContent = 'မှန်ကန်ပါတယ်ရှင်! မွေးနေ့ကိတ်လေးဆီ သွားကြမယ် ✨💖';
-
                 triggerCelebrationConfetti();
                 startHappyBirthdayMusic();
-
                 setTimeout(() => {
                     document.getElementById('stageProgress').classList.remove('hidden');
                     goToStage(2);
@@ -788,26 +728,18 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
                 feedback.className = 'min-h-[24px] text-xs sm:text-sm font-medium text-rose-500 mb-4';
                 feedback.textContent = 'ဟင်... မွေးနေ့ရက်စွဲလေး မှားနေတယ်နော် 🥺 ပြန်စဉ်းစားကြည့်ပါဦး 💕';
                 card.classList.remove('animate-shake');
-                void card.offsetWidth; // trigger reflow
+                void card.offsetWidth;
                 card.classList.add('animate-shake');
             }
         }
 
-        /* =========================================================================
-           5. STAGE NAVIGATION
-           ========================================================================= */
         function goToStage(stageNum) {
-            document.querySelectorAll('.stage-section').forEach(sec => {
-                sec.classList.remove('active');
-            });
-
+            document.querySelectorAll('.stage-section').forEach(sec => sec.classList.remove('active'));
             const target = document.getElementById(`stage-${stageNum}`);
             if (target) {
                 target.classList.add('active');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-
-            // Update progress dots
             document.querySelectorAll('.stage-dot').forEach(dot => {
                 const s = Number(dot.dataset.stage);
                 if (s <= stageNum) {
@@ -820,37 +752,22 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
             });
         }
 
-        /* =========================================================================
-           6. STAGE 2: CANDLE BLOWING INTERACTION & CONFETTI
-           ========================================================================= */
         function blowOutCandles() {
             if (candlesBlown) return;
             candlesBlown = true;
-
-            const f1 = document.getElementById('flame-1');
-            const f2 = document.getElementById('flame-2');
-            const s1 = document.getElementById('smoke-1');
-            const s2 = document.getElementById('smoke-2');
-
-            f1.classList.add('blown-out');
-            f2.classList.add('blown-out');
-            s1.classList.add('active');
-            s2.classList.add('active');
-
+            document.getElementById('flame-1').classList.add('blown-out');
+            document.getElementById('flame-2').classList.add('blown-out');
+            document.getElementById('smoke-1').classList.add('active');
+            document.getElementById('smoke-2').classList.add('active');
             document.getElementById('blowControls').classList.add('hidden');
             const afterActions = document.getElementById('afterBlowActions');
             afterActions.classList.remove('hidden');
             afterActions.classList.add('flex');
-
             document.getElementById('cakeInstruction').textContent = 'ဝေး... ဖယောင်းတိုင်မီးလေး ငြိမ်းသွားပြီ! မွေးနေ့ဆုတောင်းစာလေး ဖတ်ကြည့်ရအောင် 💌';
-
             triggerCelebrationConfetti();
-            if (!isMusicPlaying) {
-                startHappyBirthdayMusic();
-            }
+            if (!isMusicPlaying) startHappyBirthdayMusic();
         }
 
-        // Optional Microphone Blow Detection
         async function enableMicBlow() {
             const btnText = document.getElementById('micBtnText');
             try {
@@ -860,7 +777,6 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
                 const analyser = micCtx.createAnalyser();
                 analyser.fftSize = 256;
                 source.connect(analyser);
-
                 btnText.textContent = 'ဖုန်းကို လေမှုတ်လိုက်ပါ 🌬️...';
                 const dataArray = new Uint8Array(analyser.frequencyBinCount);
 
@@ -870,11 +786,7 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
                         return;
                     }
                     analyser.getByteFrequencyData(dataArray);
-                    let sum = 0;
-                    for (let i = 0; i < dataArray.length; i++) {
-                        sum += dataArray[i];
-                    }
-                    const avg = sum / dataArray.length;
+                    const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
                     if (avg > 48) {
                         stream.getTracks().forEach(track => track.stop());
                         blowOutCandles();
@@ -884,71 +796,42 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
                 }
                 detectBlow();
             } catch (err) {
-                showToast('မိုက်ခရိုဖုန်း အသုံးပြုခွင့် မရပါ — အပေါ်က ခလုတ်လေးကို နှိပ်ပြီး မီးမှုတ်နိုင်ပါတယ် 💖');
+                showToast('မိုက်ခရိုဖုန်း အသုံးပြုခွင့် မရပါ — ခလုတ်ကို နှိပ်ပြီး မီးမှုတ်နိုင်ပါတယ် 💖');
             }
         }
 
         function triggerCelebrationConfetti() {
             if (typeof confetti !== 'function') return;
-
             confetti({
                 particleCount: 80,
                 spread: 75,
                 origin: { y: 0.6 },
                 colors: ['#f472b6', '#fb7185', '#fbbf24', '#f9a8d4', '#ffffff']
             });
-
             setTimeout(() => {
-                confetti({
-                    particleCount: 55,
-                    angle: 60,
-                    spread: 60,
-                    origin: { x: 0 },
-                    colors: ['#f472b6', '#fbbf24', '#fda4af']
-                });
-                confetti({
-                    particleCount: 55,
-                    angle: 120,
-                    spread: 60,
-                    origin: { x: 1 },
-                    colors: ['#f472b6', '#fbbf24', '#fda4af']
-                });
+                confetti({ particleCount: 55, angle: 60, spread: 60, origin: { x: 0 }, colors: ['#f472b6', '#fbbf24', '#fda4af'] });
+                confetti({ particleCount: 55, angle: 120, spread: 60, origin: { x: 1 }, colors: ['#f472b6', '#fbbf24', '#fda4af'] });
             }, 300);
         }
 
-        /* =========================================================================
-           7. STAGE 3: ENVELOPE OPENING
-           ========================================================================= */
         function openLoveLetter() {
             document.getElementById('envelopeClosed').classList.add('hidden');
             document.getElementById('letterOpened').classList.remove('hidden');
-
             const nextBtn = document.getElementById('letterNextBtnWrapper');
             nextBtn.classList.remove('hidden');
             nextBtn.classList.add('flex');
-
-            confetti({
-                particleCount: 45,
-                spread: 60,
-                origin: { y: 0.65 },
-                colors: ['#f472b6', '#fda4af', '#fde047']
-            });
+            confetti({ particleCount: 45, spread: 60, origin: { y: 0.65 }, colors: ['#f472b6', '#fda4af', '#fde047'] });
         }
 
-        /* =========================================================================
-           8. STAGE 4: PHOTO MEMORIES GALLERY RENDERING
-           ========================================================================= */
         function renderPhotoGallery() {
             const grid = document.getElementById('photoGalleryGrid');
             grid.innerHTML = '';
-
             const rotations = ['-rotate-1', 'rotate-1', 'rotate-1', '-rotate-1'];
 
             appConfig.memories.forEach((item, index) => {
                 const rot = rotations[index % rotations.length];
                 const card = document.createElement('div');
                 card.className = `polaroid-card bg-white p-3.5 sm:p-4 pb-5 rounded-2xl shadow-lg border border-pink-100 ${rot} flex flex-col`;
-
                 card.innerHTML = `
                     <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-pink-50 mb-3.5">
                         <img src="${item.image}"
@@ -967,23 +850,14 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
             });
         }
 
-        /* =========================================================================
-           9. SOFT MUSIC BOX "HAPPY BIRTHDAY" MELODY (WEB AUDIO API)
-           ========================================================================= */
         function startHappyBirthdayMusic() {
             if (isMusicPlaying) return;
             try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
                 isMusicPlaying = true;
                 updateMusicButtonUI();
 
-                // Gentle Music Box Notes for "Happy Birthday to You"
                 const notes = [
                     { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.2 }, { f: 293.66, d: 0.55 }, { f: 261.63, d: 0.55 }, { f: 349.23, d: 0.55 }, { f: 329.63, d: 1.0 },
                     { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.2 }, { f: 293.66, d: 0.55 }, { f: 261.63, d: 0.55 }, { f: 392.00, d: 0.55 }, { f: 349.23, d: 1.0 },
@@ -992,31 +866,24 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
                 ];
 
                 let step = 0;
-
                 function playNextNote() {
                     if (!isMusicPlaying) return;
                     const note = notes[step % notes.length];
-
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(note.f, audioCtx.currentTime);
-
                     gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
                     gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
                     gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + note.d);
-
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
-
                     osc.start();
                     osc.stop(audioCtx.currentTime + note.d + 0.05);
-
                     step++;
                     const pause = (step % notes.length === 0) ? 1400 : note.d * 1000 + 80;
                     melodyTimeout = setTimeout(playNextNote, pause);
                 }
-
                 playNextNote();
             } catch (e) {
                 console.warn('Audio playback blocked:', e);
@@ -1030,28 +897,15 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
         }
 
         function toggleMusic() {
-            if (isMusicPlaying) {
-                stopHappyBirthdayMusic();
-            } else {
-                startHappyBirthdayMusic();
-            }
+            if (isMusicPlaying) stopHappyBirthdayMusic();
+            else startHappyBirthdayMusic();
         }
 
         function updateMusicButtonUI() {
-            const icon = document.getElementById('musicIcon');
-            const label = document.getElementById('musicLabel');
-            if (isMusicPlaying) {
-                icon.textContent = '🎵';
-                label.textContent = 'သီချင်းပိတ်မယ်';
-            } else {
-                icon.textContent = '🔇';
-                label.textContent = 'သီချင်းဖွင့်မယ်';
-            }
+            document.getElementById('musicIcon').textContent = isMusicPlaying ? '🎵' : '🔇';
+            document.getElementById('musicLabel').textContent = isMusicPlaying ? 'သီချင်းပိတ်မယ်' : 'သီချင်းဖွင့်မယ်';
         }
 
-        /* =========================================================================
-           10. CUSTOMIZE MODAL (EDIT DATE, LETTER & UPLOAD PHOTOS)
-           ========================================================================= */
         let tempMemories = [];
 
         function openCustomizeModal() {
@@ -1061,10 +915,8 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
             document.getElementById('cfgNickname').value = appConfig.nickname;
             document.getElementById('cfgSender').value = appConfig.sender;
             document.getElementById('cfgLetter').value = appConfig.letter;
-
             tempMemories = JSON.parse(JSON.stringify(appConfig.memories));
             renderCustomizePhotosList();
-
             document.getElementById('customizeModal').classList.remove('hidden');
         }
 
@@ -1102,14 +954,12 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
         function handlePhotoUpload(event, index) {
             const file = event.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = function(e) {
-                // Resize image lightly via canvas so localStorage doesn't exceed quota
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const maxDim = 650;
+                    const maxDim = 600;
                     let w = img.width;
                     let h = img.height;
                     if (w > maxDim || h > maxDim) {
@@ -1125,8 +975,7 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
                     canvas.height = h;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, w, h);
-
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
                     tempMemories[index].image = compressedDataUrl;
                     document.getElementById(`preview-mem-${index}`).src = compressedDataUrl;
                 };
@@ -1135,24 +984,58 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
             reader.readAsDataURL(file);
         }
 
-        function saveCustomConfig() {
-            appConfig.day = document.getElementById('cfgDay').value;
-            appConfig.month = document.getElementById('cfgMonth').value;
-            appConfig.year = document.getElementById('cfgYear').value;
-            appConfig.nickname = document.getElementById('cfgNickname').value.trim() || DEFAULT_CONFIG.nickname;
-            appConfig.sender = document.getElementById('cfgSender').value.trim() || DEFAULT_CONFIG.sender;
-            appConfig.letter = document.getElementById('cfgLetter').value.trim() || DEFAULT_CONFIG.letter;
-            appConfig.memories = tempMemories;
+        function collectFormConfig() {
+            return {
+                day: document.getElementById('cfgDay').value,
+                month: document.getElementById('cfgMonth').value,
+                year: document.getElementById('cfgYear').value,
+                nickname: document.getElementById('cfgNickname').value.trim() || DEFAULT_CONFIG.nickname,
+                sender: document.getElementById('cfgSender').value.trim() || DEFAULT_CONFIG.sender,
+                letter: document.getElementById('cfgLetter').value.trim() || DEFAULT_CONFIG.letter,
+                memories: tempMemories
+            };
+        }
 
+        function saveCustomConfig() {
+            appConfig = collectFormConfig();
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
             } catch (e) {
-                showToast('ပုံဖိုင်အရွယ်အစား ကြီးနေပါသဖြင့် ယာယီသာ သိမ်းဆည်းထားပါသည်');
+                showToast('LocalStorage ပြည့်နေပါသည် — "HTML Download" ခလုတ်ဖြင့် ဖိုင်ထုတ်ယူနိုင်ပါသည်');
             }
-
             applyConfigToUI();
             closeCustomizeModal();
             showToast('အချက်အလက်အားလုံး သိမ်းဆည်းပြီးပါပြီ 💖');
+        }
+
+        function exportBundledHTML() {
+            const currentData = collectFormConfig();
+            appConfig = currentData;
+            applyConfigToUI();
+
+            const jsonString = JSON.stringify(currentData, null, 2).replace(/<\/script>/gi, '<\\/script>');
+            let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const markerStart = '<!-- EMBEDDED_CONFIG_START -->';
+            const markerEnd = '<!-- EMBEDDED_CONFIG_END -->';
+            const startIdx = fullHtml.indexOf(markerStart);
+            const endIdx = fullHtml.indexOf(markerEnd);
+
+            if (startIdx !== -1 && endIdx !== -1) {
+                const replacement = `${markerStart}\n    <script id="embedded-config-data" type="application/json">\n    ${jsonString}\n    <\/script>\n    ${markerEnd}`;
+                fullHtml = fullHtml.slice(0, startIdx) + replacement + fullHtml.slice(endIdx + markerEnd.length);
+            }
+
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'happy-20th-birthday.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('ဓာတ်ပုံပါ ပေါင်းထည့်ထားတဲ့ HTML ဖိုင် Download ချပြီးပါပြီ 🎉');
         }
 
         function resetToDefaultConfig() {
@@ -1163,9 +1046,6 @@ Happy 20th Birthday, My Love! အရမ်းချစ်တယ်နော် �
             showToast('မူလအတိုင်း ပြန်လည်ပြင်ဆင်ပြီးပါပြီ ✨');
         }
 
-        /* =========================================================================
-           11. INITIALIZE APP ON LOAD
-           ========================================================================= */
         window.addEventListener('DOMContentLoaded', () => {
             initFloatingBackground();
             populateDateDropdowns();
